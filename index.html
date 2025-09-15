@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fractured Timeline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Orbitron"', 'sans-serif'],
+            },
+            colors: {
+              'cyber-bg': '#0a0a1a',
+              'cyber-primary': '#1c1c3c',
+              'cyber-secondary': '#2d2d5a',
+              'cyber-accent': '#6f42c1',
+              'neon-cyan': '#00f6ff',
+              'neon-magenta': '#ff00ff',
+              'neon-lime': '#39ff14',
+            },
+            boxShadow: {
+              'neon-cyan': '0 0 5px #00f6ff, 0 0 10px #00f6ff, 0 0 20px #00f6ff',
+              'neon-magenta': '0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff',
+              'neon-lime': '0 0 5px #39ff14, 0 0 10px #39ff14, 0 0 20px #39ff14',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.3s ease-in-out',
+              'slide-up': 'slideUp 0.4s ease-out',
+              'warp-bg': 'warpBg 2.5s ease-in-out forwards',
+              'warp-tunnel-1': 'warpTunnel1 1s ease-out forwards',
+              'warp-tunnel-2': 'warpTunnel2 1.5s ease-out forwards',
+              'warp-tunnel-3': 'warpTunnel3 2s ease-out forwards',
+              'warp-text': 'warpText 2.5s ease-in-out forwards',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0 },
+                '100%': { opacity: 1 },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(20px)', opacity: 0 },
+                '100%': { transform: 'translateY(0)', opacity: 1 },
+              },
+              warpBg: {
+                '0%': { opacity: 0 },
+                '10%': { opacity: 1 },
+                '90%': { opacity: 1 },
+                '100%': { opacity: 0 },
+              },
+              warpTunnel1: {
+                '0%': { transform: 'scale(0) rotate(0deg)', opacity: 0 },
+                '100%': { transform: 'scale(2) rotate(360deg)', opacity: 0.5 },
+              },
+              warpTunnel2: {
+                '0%': { transform: 'scale(0) rotate(0deg)', opacity: 0 },
+                '100%': { transform: 'scale(1.5) rotate(-360deg)', opacity: 0.7 },
+              },
+              warpTunnel3: {
+                '0%': { transform: 'scale(0) rotate(0deg)', opacity: 0 },
+                '100%': { transform: 'scale(1) rotate(360deg)', opacity: 1 },
+              },
+              warpText: {
+                '0%': { transform: 'scale(0.5)', opacity: 0 },
+                '20%': { transform: 'scale(1)', opacity: 1 },
+                '80%': { transform: 'scale(1)', opacity: 1 },
+                '100%': { transform: 'scale(0.5)', opacity: 0 },
+              }
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
